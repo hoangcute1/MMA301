@@ -1,17 +1,16 @@
 /**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
+ * Color and theme constants for the Handbag app
  */
 
 import { Platform } from 'react-native';
 
-const tintColorLight = '#0a7ea4';
+const tintColorLight = '#1a1a2e';
 const tintColorDark = '#fff';
 
 export const Colors = {
   light: {
     text: '#11181C',
-    background: '#fff',
+    background: '#fafafa',
     tint: tintColorLight,
     icon: '#687076',
     tabIconDefault: '#687076',
@@ -51,3 +50,21 @@ export const Fonts = Platform.select({
     mono: "SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
   },
 });
+
+// App-specific colors
+export const AppColors = {
+  primary: '#1a1a2e',
+  secondary: '#16213e',
+  accent: '#e94560',
+  success: '#27ae60',
+  warning: '#f39c12',
+  error: '#e74c3c',
+  background: '#fafafa',
+  surface: '#ffffff',
+  textPrimary: '#1a1a2e',
+  textSecondary: '#666666',
+  border: '#e0e0e0',
+  heart: '#e74c3c',
+  female: '#e84393',
+  male: '#0984e3',
+};
