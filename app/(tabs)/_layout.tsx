@@ -1,15 +1,15 @@
-import { Ionicons } from '@expo/vector-icons';
-import { Tabs } from 'expo-router';
-import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Ionicons } from "@expo/vector-icons";
+import { Tabs } from "expo-router";
+import React from "react";
+import { StyleSheet, View } from "react-native";
 import Animated, {
-  useAnimatedStyle,
-  useSharedValue,
-  withSpring,
-} from 'react-native-reanimated';
+    useAnimatedStyle,
+    useSharedValue,
+    withSpring,
+} from "react-native-reanimated";
 
-import { HapticTab } from '@/components/haptic-tab';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { HapticTab } from "@/components/haptic-tab";
+import { useColorScheme } from "@/hooks/use-color-scheme";
 
 const AnimatedView = Animated.createAnimatedComponent(View);
 
@@ -20,11 +20,14 @@ const AnimatedTabIcon: React.FC<{
   focused: boolean;
 }> = ({ name, color, focused }) => {
   const scale = useSharedValue(focused ? 1.1 : 1);
-  const translateY = useSharedValue(focused ? -2 : 0);
+  const translateY = useSharedValue(0);
 
   React.useEffect(() => {
-    scale.value = withSpring(focused ? 1.15 : 1, { damping: 12, stiffness: 300 });
-    translateY.value = withSpring(focused ? -3 : 0, { damping: 12, stiffness: 300 });
+    scale.value = withSpring(focused ? 1.06 : 1, {
+      damping: 12,
+      stiffness: 300,
+    });
+    translateY.value = withSpring(0, { damping: 12, stiffness: 300 });
   }, [focused]);
 
   const animatedStyle = useAnimatedStyle(() => ({
@@ -33,8 +36,10 @@ const AnimatedTabIcon: React.FC<{
 
   return (
     <AnimatedView style={[styles.iconContainer, animatedStyle]}>
-      <View style={[styles.iconBackground, focused && styles.iconBackgroundActive]}>
-        <Ionicons name={name} size={22} color={focused ? '#fff' : color} />
+      <View
+        style={[styles.iconBackground, focused && styles.iconBackgroundActive]}
+      >
+        <Ionicons name={name} size={22} color={focused ? "#fff" : color} />
       </View>
     </AnimatedView>
   );
@@ -46,23 +51,23 @@ export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: '#6366f1',
-        tabBarInactiveTintColor: '#999',
+        tabBarActiveTintColor: "#6366f1",
+        tabBarInactiveTintColor: "#999",
         headerShown: false,
         tabBarButton: HapticTab,
         tabBarStyle: styles.tabBar,
         tabBarLabelStyle: styles.tabBarLabel,
         tabBarItemStyle: styles.tabBarItem,
-        animation: 'shift',
+        animation: "shift",
       }}
     >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
+          title: "Home",
           tabBarIcon: ({ color, focused }) => (
             <AnimatedTabIcon
-              name={focused ? 'home' : 'home-outline'}
+              name={focused ? "home" : "home-outline"}
               color={color}
               focused={focused}
             />
@@ -72,10 +77,10 @@ export default function TabLayout() {
       <Tabs.Screen
         name="favorites"
         options={{
-          title: 'Favorites',
+          title: "Favorites",
           tabBarIcon: ({ color, focused }) => (
             <AnimatedTabIcon
-              name={focused ? 'heart' : 'heart-outline'}
+              name={focused ? "heart" : "heart-outline"}
               color={color}
               focused={focused}
             />
@@ -94,16 +99,16 @@ export default function TabLayout() {
 
 const styles = StyleSheet.create({
   tabBar: {
-    position: 'absolute',
+    position: "absolute",
     bottom: 16,
     left: 24,
     right: 24,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     borderRadius: 28,
-    height: 72,
-    paddingBottom: 0,
+    height: 68,
+    paddingBottom: 6,
     borderTopWidth: 0,
-    shadowColor: '#6366f1',
+    shadowColor: "#6366f1",
     shadowOffset: { width: 0, height: -8 },
     shadowOpacity: 0.15,
     shadowRadius: 24,
@@ -111,26 +116,28 @@ const styles = StyleSheet.create({
   },
   tabBarLabel: {
     fontSize: 11,
-    fontWeight: '700',
-    marginBottom: 8,
-  },
-  tabBarItem: {
-    paddingTop: 8,
-  },
-  iconContainer: {
+    fontWeight: "700",
+    marginTop: 6,
     marginBottom: 0,
   },
+  tabBarItem: {
+    paddingTop: 2,
+    paddingBottom: 4,
+  },
+  iconContainer: {
+    marginBottom: 6,
+  },
   iconBackground: {
-    width: 44,
-    height: 44,
-    borderRadius: 14,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: 'transparent',
+    width: 40,
+    height: 40,
+    borderRadius: 12,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "transparent",
   },
   iconBackgroundActive: {
-    backgroundColor: '#6366f1',
-    shadowColor: '#6366f1',
+    backgroundColor: "#6366f1",
+    shadowColor: "#6366f1",
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.4,
     shadowRadius: 8,
